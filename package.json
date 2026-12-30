@@ -1,0 +1,43 @@
+{
+  "name": "bb-plugin-omp-notes",
+  "version": "0.1.1",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:Ti-webdev/bb-plugin-omp-notes",
+  "scripts": {
+    "check": "tsgo --noEmit",
+    "test": "bun test groups.test.ts host.test.ts summary.test.ts"
+  },
+  "keywords": [
+    "bb-plugin", "oh-my-pi", "acp", "advisor", "code-review", "markdown", "summaries"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.329"
+  },
+  "bb": {
+    "name": "OMP Notes",
+    "description": "Read advisor feedback above each OMP reply. Scan a short preview or expand an advisor’s full Markdown notes.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "host": "./host.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "screenshots": ["./screenshots/previews.png", "./screenshots/notes.png", "./screenshots/summaries.png"]
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.329",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "hono": "^4.13.28"
+  }
+}
